@@ -393,7 +393,7 @@ export const portfolioData: PortfolioData = {
     title: "Abdurrahman Ansari | Software Engineer (AI Systems & Backend)",
     description:
       "Software Engineer in Ottawa, ON building guardrailed Multi-Hop GraphRAG agents, clinical FastAPI backends, and full-stack web software. M.Eng. Software Engineering (4.18/4.3 GPA).",
-    siteUrl: "https://abdurrahmanansari.netlify.app",
+    siteUrl: "https://abdurrahman-ansari-dev.vercel.app",
     ogImage: "/og-image.png",
   },
 };
