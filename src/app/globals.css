@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #070b12;
+  --bg-surface: #0e1522;
+  --bg-surface-elevated: #131d2e;
+  --bg-surface-hover: #182438;
+  --border-subtle: #1f2d42;
+  --border-strong: #2d4260;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-secondary: #34d399;
+  --spotlight-fill: rgba(56, 189, 248, 0.09);
+  --grid-line: rgba(148, 163, 184, 0.075);
+  --aurora-a: rgba(56, 189, 248, 0.14);
+  --aurora-b: rgba(52, 211, 153, 0.08);
+
+  /* Strict 3-size body typography scale (gemini-frontend-design) */
+  --text-heading: clamp(1.5rem, 2.5vw, 2.125rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-surface-hover: #e8eef6;
+  --border-subtle: #dbe3ee;
+  --border-strong: #b8c7dc;
+  --text-primary: #0b111d;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-secondary: #059669;
+  --spotlight-fill: rgba(2, 132, 199, 0.07);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --aurora-a: rgba(2, 132, 199, 0.11);
+  --aurora-b: rgba(5, 150, 105, 0.07);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* High-contrast keyboard focus ring >= 3:1 (modern-web-guidance) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Atmospheric architectural drafting grid + top-edge chromatic light wash */
+.architectural-backdrop {
+  background-image:
+    radial-gradient(ellipse 75% 48% at 50% -6%, var(--aurora-a), transparent 72%),
+    radial-gradient(ellipse 45% 36% at 82% 8%, var(--aurora-b), transparent 70%);
+}
+
+.architectural-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 90%);
+}
+
+/* GPU cursor-tracking surface spotlight */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  background: radial-gradient(
+    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spotlight-fill),
+    transparent 65%
+  );
+}
+
+.spotlight-surface:hover::before,
+.spotlight-surface:focus-within::before {
+  opacity: 1;
+}
+
+/* Accessible tab indicator with real border for Forced Colors Mode (modern-web-guidance) */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"] {
+  color: var(--text-primary);
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--accent);
+}
+
+/* Visually hidden utility with focus-within reveal for skip links (modern-web-guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native compositor above-the-fold entrance & SVG flow pulses */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes dash-flow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+
+  .hero-reveal-1 {
+    animation: hero-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-reveal-2 {
+    animation: hero-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+
+  .hero-reveal-3 {
+    animation: hero-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  .animate-dash-flow {
+    animation: dash-flow 1.8s linear infinite;
+  }
+}
+
+/* Native compositor scroll-progress hairline with progressive enhancement (modern-web-guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      transform-origin: 0 50%;
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    display: none;
+  }
+}
